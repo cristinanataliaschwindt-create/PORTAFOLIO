@@ -1,0 +1,117 @@
+/* Objetos con volumen: computadora retro (en em, escala con font-size) y paleta */
+.retro-pc {
+  width: 10.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 1em .9em rgba(0, 0, 0, .45));
+}
+.pc-monitor {
+  position: relative;
+  width: 9em; height: 7.6em;
+  padding: .55em .55em 1.15em;
+  border-radius: .75em .75em .5em .5em;
+  background: linear-gradient(160deg, #f1e8cf 0%, #dbd0b1 45%, #b8aa86 100%);
+  box-shadow:
+    inset -.25em -.3em .5em rgba(90, 70, 40, .35),
+    inset .2em .2em .3em rgba(255, 255, 255, .7),
+    0 .15em 0 #9c8e6c;
+}
+.pc-bezel {
+  height: 100%;
+  padding: .42em;
+  border-radius: .6em;
+  background: linear-gradient(#5e5647, #3a342b);
+  box-shadow: inset 0 .15em .3em rgba(0, 0, 0, .6);
+}
+.pc-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.1em / .9em;
+  background: radial-gradient(ellipse at 50% 45%, #1d5537 0%, #0b2618 70%, #05130c 100%);
+  box-shadow: inset 0 0 1.2em rgba(0, 0, 0, .85), 0 0 .9em rgba(80, 255, 160, .18);
+}
+.pc-screen::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px);
+}
+.pc-screen::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 25% 15%, rgba(255, 255, 255, .16), transparent 60%);
+}
+.pc-text {
+  position: absolute; left: .7em; top: .7em;
+  font: .82em/1.1 var(--f-pixel);
+  color: #7dffb0;
+  text-shadow: 0 0 .3em #3dff8c;
+  white-space: nowrap;
+}
+.pc-caret {
+  display: inline-block;
+  width: .5em; height: .85em;
+  margin-left: .15em;
+  vertical-align: -.1em;
+  background: #7dffb0;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.pc-brand { position: absolute; left: .85em; bottom: .4em; display: flex; gap: .1em; }
+.pc-brand span { width: .45em; height: .13em; background: #d7263d; }
+.pc-brand span:nth-child(2) { background: #f08a24; }
+.pc-brand span:nth-child(3) { background: #f6c90e; }
+.pc-brand span:nth-child(4) { background: #2fa84f; }
+.pc-knob {
+  position: absolute; right: .9em; bottom: .32em;
+  width: .45em; height: .45em; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #efe7d2, #8f8262);
+}
+.pc-neck { width: 3.2em; height: .45em; background: linear-gradient(#b3a581, #8a7d5c); }
+.pc-case {
+  position: relative;
+  width: 10.4em; height: 2.1em;
+  border-radius: .3em;
+  background: linear-gradient(#ebe1c6, #c8bb97);
+  box-shadow: inset 0 -.2em .3em rgba(80, 60, 30, .3), 0 .12em 0 #9c8e6c;
+}
+.pc-floppy {
+  position: absolute; left: 1em; top: .62em;
+  width: 2.5em; height: .3em;
+  border-radius: .1em;
+  background: #3a342a;
+  box-shadow: inset 0 .08em .1em #000, 0 .06em 0 rgba(255, 255, 255, .5);
+}
+.pc-floppy--2 { left: 3.9em; }
+.pc-vents {
+  position: absolute; right: 2em; top: .5em;
+  width: 2.3em; height: 1.05em;
+  background: repeating-linear-gradient(90deg, #a99b77 0 .12em, transparent .12em .3em);
+}
+.pc-led {
+  position: absolute; right: 1em; top: .75em;
+  width: .32em; height: .32em; border-radius: 50%;
+  background: #45ff7a;
+  box-shadow: 0 0 .45em #45ff7a;
+  animation: led 3s infinite;
+}
+@keyframes led { 92% { opacity: 1; } 95% { opacity: .3; } }
+.pc-keyboard {
+  width: 11em; height: 1.7em;
+  margin-top: .35em;
+  padding: .22em .3em;
+  border-radius: .25em;
+  background: linear-gradient(#e6dbbf, #c2b48e);
+  box-shadow: 0 .22em 0 #988a67;
+  transform: perspective(20em) rotateX(48deg);
+  transform-origin: top;
+}
+.pc-keys {
+  height: 100%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 .3em, #a99d79 .3em .38em),
+    repeating-linear-gradient(90deg, #f6f0dd 0 .52em, #a99d79 .52em .6em);
+}
+
+/* Paleta */
+.art-palette { width: 100%; height: auto; transform: rotate(-4deg); transition: filter .4s; filter: drop-shadow(0 1.2rem 1rem rgba(0, 0, 0, .4)); }
+.path-obj--design:hover .art-palette { filter: drop-shadow(0 1.4rem 1rem rgba(0, 0, 0, .4)) saturate(1.25); }

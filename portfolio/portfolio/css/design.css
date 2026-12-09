@@ -1,0 +1,153 @@
+/* Mundo 2 · Diseño y Arte — estudio con pizarra de corcho */
+#world-design { background: #e9dcc4; }
+#world-design.is-entering { animation: paper-drop 1s var(--ease-out) both; }
+@keyframes paper-drop {
+  from { transform: translateY(-104%) rotate(-4deg); box-shadow: 0 40px 60px rgba(0, 0, 0, .5); }
+}
+
+.studio-wall {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 12% 82%, rgba(215, 38, 61, .22) 0 1.2rem, transparent 1.3rem),
+    radial-gradient(circle at 9% 86%, rgba(215, 38, 61, .2) 0 .35rem, transparent .4rem),
+    radial-gradient(circle at 92% 18%, rgba(31, 111, 209, .2) 0 1.6rem, transparent 1.7rem),
+    radial-gradient(circle at 95% 24%, rgba(246, 201, 14, .3) 0 .5rem, transparent .55rem),
+    radial-gradient(ellipse at 50% 30%, #f4ead6, #e2d2b4 70%, #cdb994);
+}
+
+.board-frame {
+  position: absolute;
+  left: 50%; top: calc(50% + 1.2rem);
+  width: min(94vw, 150vh);
+  height: min(80vh, 66vw);
+  transform: translate(-50%, -50%);
+  padding: clamp(.6rem, 1.6vmin, 1.2rem);
+  background: linear-gradient(135deg, #a8743f, #7b4f26 50%, #5e3a1a);
+  border-radius: .5rem;
+  box-shadow: 0 2.5rem 3rem -1rem rgba(60, 35, 10, .5), inset 0 0 0 2px rgba(255, 220, 170, .25);
+}
+.board {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: .2rem;
+  padding: clamp(5.4rem, 12vmin, 7.2rem) clamp(1rem, 3vw, 2.6rem) 2.6rem;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(90, 50, 20, .25) 0 1px, transparent 1.5px) 0 0 / 9px 11px,
+    radial-gradient(circle at 70% 60%, rgba(255, 230, 190, .3) 0 1px, transparent 1.5px) 0 0 / 13px 7px,
+    radial-gradient(circle at 40% 80%, rgba(70, 35, 10, .25) 0 1.4px, transparent 2px) 0 0 / 17px 19px,
+    linear-gradient(#c99a62, #b98650);
+  box-shadow: inset 0 0 2.4rem rgba(60, 30, 5, .45);
+  scrollbar-color: #7b4f26 transparent;
+}
+
+.board-title {
+  position: absolute;
+  top: clamp(.5rem, 1.6vmin, 1rem); left: 50%;
+  margin: 0;
+  padding: .2rem 1.6rem .35rem;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: #fbf6ea;
+  color: #a32b22;
+  font: 700 clamp(1.9rem, 5.4vmin, 3.4rem)/1 var(--f-hand);
+  white-space: nowrap;
+  box-shadow: 0 6px 10px rgba(60, 30, 5, .3);
+  clip-path: polygon(0 4%, 6% 0, 40% 3%, 70% 0, 100% 5%, 98% 50%, 100% 96%, 60% 100%, 30% 97%, 2% 100%);
+}
+.board-title-y { color: #1f6fd1; }
+
+/* Fotografías */
+.board-items {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: clamp(1.2rem, 3vmin, 2.6rem) clamp(1rem, 2.6vmin, 2.2rem);
+}
+.photo {
+  --w: clamp(9rem, 16vw, 15rem);
+  position: relative;
+  display: block;
+  width: var(--w);
+  padding: .55rem .55rem 0;
+  background: #fdfbf6;
+  transform: translateY(var(--shift)) rotate(var(--rot));
+  box-shadow: 0 .4rem .8rem rgba(50, 25, 5, .35);
+  transition: transform .45s var(--ease-out), box-shadow .45s;
+  animation: pin-up .7s var(--ease-out) both;
+  animation-delay: calc(.35s + var(--i) * .06s);
+}
+.photo--l { --w: clamp(11rem, 20vw, 19rem); }
+.photo--s { --w: clamp(7.5rem, 12vw, 11.5rem); }
+@keyframes pin-up { from { opacity: 0; transform: translateY(-2rem) rotate(calc(var(--rot) * 2)) scale(1.08); } }
+.photo:hover, .photo:focus-visible {
+  z-index: 2;
+  transform: translateY(calc(var(--shift) - .5rem)) rotate(calc(var(--rot) * .25)) scale(1.05);
+  box-shadow: 0 1.6rem 2rem rgba(50, 25, 5, .4);
+}
+.photo-img { display: block; background: #222; overflow: hidden; }
+.photo-img img { width: 100%; height: auto; max-height: calc(var(--w) * 1.35); object-fit: cover; }
+.photo-blank { display: block; aspect-ratio: 4/3; background: #ddd; }
+.photo-caption {
+  display: block;
+  padding: .35rem .1rem .45rem;
+  font: 700 1.25rem/1.05 var(--f-hand);
+  color: #3a2a1c;
+  text-align: center;
+}
+
+/* Sujetadores */
+.pin {
+  position: absolute; z-index: 2;
+  left: 50%; top: -.45rem;
+  width: 1.1rem; height: 1.1rem;
+  margin-left: -.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--pin) 30%, color-mix(in srgb, var(--pin), #000 40%) 100%);
+  box-shadow: .25rem .35rem .3rem rgba(0, 0, 0, .35);
+}
+.tape-strip {
+  position: absolute; z-index: 2;
+  left: 50%; top: -.75rem;
+  width: 4.2rem; height: 1.35rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(250, 240, 200, .72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 40%);
+}
+.tape-strip--corners { left: -.6rem; top: -.3rem; transform: rotate(-38deg); width: 3.2rem; }
+
+/* Estado vacío */
+.board-empty { position: relative; min-height: 100%; display: grid; place-items: center; }
+.note {
+  position: relative;
+  max-width: 22rem;
+  padding: 1.6rem 1.6rem 1rem;
+  background: #fff7a8;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 .8rem 1rem rgba(50, 25, 5, .3);
+  font: 700 clamp(1.5rem, 3.6vmin, 2rem)/1.1 var(--f-hand);
+  color: #3a2a1c;
+}
+.note p { margin: 0; }
+.note-sign { text-align: right; color: #a32b22; margin-top: .6rem !important; }
+.ghost-frame {
+  position: absolute; left: 10%; top: 14%;
+  width: clamp(6rem, 14vw, 12rem); aspect-ratio: 4/5;
+  border: 2px dashed rgba(60, 30, 5, .3);
+  transform: rotate(-6deg);
+}
+.ghost-frame--2 { left: auto; right: 9%; top: auto; bottom: 10%; transform: rotate(5deg); aspect-ratio: 5/4; }
+.loose-pin { position: absolute; right: 22%; top: 18%; width: 1rem; height: 1rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--pin) 30%, #333 100%); box-shadow: .2rem .3rem .3rem rgba(0, 0, 0, .3); }
+.loose-pin--2 { right: auto; left: 30%; top: auto; bottom: 14%; }
+
+/* Repisa con útiles */
+.board-ledge { position: absolute; left: 50%; bottom: calc(50% - min(40vh, 33vw) - 1.6rem); transform: translateX(-50%); width: min(60vw, 40rem); height: 0; pointer-events: none; }
+.board-ledge span { position: absolute; bottom: 0; }
+.chalk { left: 10%; width: 3rem; height: .55rem; background: #fdfbf6; border-radius: .3rem; transform: rotate(-4deg); }
+.pencil { left: 30%; width: 6rem; height: .5rem; background: linear-gradient(90deg, #f6c90e 85%, #f2d4a7 85% 95%, #333 95%); transform: rotate(3deg); }
+
+@media (max-aspect-ratio: 4/5) {
+  .board-frame { width: 94vw; height: 78vh; }
+  .photo { --w: 40vw; } .photo--l { --w: 46vw; } .photo--s { --w: 34vw; }
+}

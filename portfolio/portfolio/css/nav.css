@@ -1,0 +1,73 @@
+/* Pestañas de papel colgando del borde superior */
+.world-tabs {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  gap: .3rem;
+  transform: translate(-50%, -120%);
+  transition: transform .7s var(--ease-out);
+}
+body.show-tabs .world-tabs { transform: translate(-50%, 0); }
+body.is-modal .world-tabs { transform: translate(-50%, -120%); }
+
+.tab {
+  position: relative;
+  min-height: 2.6rem;
+  padding: 1.05rem .95rem .5rem;
+  background: var(--tab-bg);
+  color: var(--tab-ink);
+  font: .9rem/1 var(--f-ui);
+  border-radius: 0 0 .45rem .45rem;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .28);
+  transform: translateY(-.5rem) rotate(var(--tilt, 0deg));
+  transition: transform .35s var(--ease-out), box-shadow .35s;
+}
+.tab::after { /* cinta de papel que sostiene la pestaña */
+  content: '';
+  position: absolute;
+  top: -.2rem; left: 50%;
+  width: 2.3rem; height: .9rem;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255, 244, 200, .55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+.tab:hover, .tab:focus-visible { transform: translateY(-.15rem) rotate(var(--tilt, 0deg)); }
+.tab.is-current {
+  transform: translateY(0) rotate(0deg);
+  box-shadow: 0 9px 18px rgba(0, 0, 0, .35);
+}
+.tab.is-current::before { /* marca de "estás aquí" */
+  content: '';
+  position: absolute;
+  left: 50%; bottom: .2rem;
+  width: 40%; height: 2px;
+  transform: translateX(-50%);
+  background: currentColor;
+  opacity: .7;
+}
+
+.tab--door { --tab-bg: linear-gradient(#7a4526, #5b3019); --tab-ink: #f8d9a0; --tilt: -2deg; padding-inline: .7rem; }
+.tab--door svg { width: 1.2rem; height: 1.2rem; display: block; }
+.tab--tech { --tab-bg: #17231d; --tab-ink: #74ffab; --tilt: 1.5deg; font: 1.15rem/1 var(--f-pixel); letter-spacing: .04em; text-shadow: 0 0 6px rgba(80, 255, 150, .6); }
+.tab--design { --tab-bg: #f6e8c6; --tab-ink: #b4372a; --tilt: -1deg; font: 700 1.25rem/.8 var(--f-hand); }
+.tab--biz {
+  --tab-bg: linear-gradient(180deg, #fff 0 .45rem, #2f5597 .45rem);
+  --tab-ink: #fff;
+  --tilt: 2deg;
+  font: 1rem/1 var(--f-display);
+  background-image:
+    repeating-linear-gradient(90deg, #2f5597 0 .5rem, #fff .5rem 1rem);
+  background-size: 100% .45rem;
+  background-repeat: no-repeat;
+  background-color: #2f5597;
+}
+
+@media (max-width: 520px) {
+  .tab { padding: .95rem .6rem .45rem; font-size: .8rem; }
+  .tab--tech { font-size: 1rem; }
+  .tab--design { font-size: 1.1rem; }
+  .tab--biz { font-size: .9rem; }
+}

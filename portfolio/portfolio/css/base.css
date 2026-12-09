@@ -1,0 +1,107 @@
+/* Base: variables, reset, escenas y utilidades comunes */
+:root {
+  --mat: #0f6a51;
+  --mat-line: rgba(232, 244, 236, .5);
+  --paper: #f4ecdb;
+  --ink: #241d17;
+  --ease-out: cubic-bezier(.16, .84, .24, 1);
+  --ease-io: cubic-bezier(.65, 0, .25, 1);
+  --f-ui: 'Special Elite', 'Courier New', monospace;
+  --f-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --f-pixel: 'VT323', 'Lucida Console', 'Courier New', monospace;
+  --f-serif: 'Fraunces', Georgia, serif;
+  --f-display: 'DM Serif Display', 'Fraunces', Georgia, serif;
+  --f-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --grid-bg:
+    linear-gradient(var(--mat-line) 2px, transparent 2px) 0 0 / 64px 64px,
+    linear-gradient(90deg, var(--mat-line) 2px, transparent 2px) 0 0 / 64px 64px,
+    var(--mat);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--grid-bg);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+img.is-missing {
+  min-height: 6rem;
+  background: repeating-linear-gradient(45deg, #e9e1cf 0 10px, #ddd3bd 10px 20px);
+}
+a { color: inherit; }
+
+:focus { outline: none; }
+:focus-visible { outline: 3px dashed #ffd84d; outline-offset: 5px; border-radius: 4px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+}
+
+/* ------------------------------ Escenas ------------------------------ */
+#app { position: fixed; inset: 0; overflow: hidden; }
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.scene.is-active { visibility: visible; }
+.scene.is-entering { z-index: 3; }
+.scene.is-leaving { z-index: 2; animation: scene-out .6s var(--ease-io) forwards; }
+
+@keyframes scene-out {
+  to { opacity: 0; transform: scale(1.04); filter: blur(4px); }
+}
+
+/* Pista de interacción integrada (papelito con cinta) */
+.scene-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  margin: 0;
+  padding: .45rem 1rem .4rem;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: var(--paper);
+  color: var(--ink);
+  font: .95rem/1 var(--f-ui);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+  pointer-events: none;
+  animation: hint-in .8s .8s var(--ease-out) both;
+  z-index: 5;
+}
+.scene-hint::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: -.55rem;
+  width: 3.2rem; height: 1rem;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgba(255, 236, 160, .7);
+}
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, 1rem) rotate(-1.5deg); } }
+
+@media (hover: none) { .hint-mouse { display: none; } }
+@media (hover: hover) { .hint-touch { display: none; } }
+
+/* ------------------------ Movimiento reducido ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

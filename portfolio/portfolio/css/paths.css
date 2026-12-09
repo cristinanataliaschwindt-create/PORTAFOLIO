@@ -1,0 +1,128 @@
+/* Escena 2 · Detrás de la puerta: tres caminos paralelos */
+#scene-paths { background: #0c1f1c; }
+
+.paths-sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 66%, rgba(255, 226, 160, .55), transparent 70%),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .06) 0 1px, transparent 2px) 0 0 / 38px 38px,
+    linear-gradient(#10232a 0%, #243a3e 45%, #6b5a48 64%, #0e3b30 66%);
+}
+.paths-sky::after { /* marco del umbral: seguimos "dentro" de la puerta */
+  content: '';
+  position: absolute; inset: 0;
+  box-shadow: inset 0 0 18vmin rgba(0, 0, 0, .75);
+  pointer-events: none;
+}
+
+/* Piso: la misma plancha de corte verde, en perspectiva */
+.paths-floor {
+  position: absolute;
+  left: -60%; right: -60%; top: 66%; height: 120%;
+  transform: perspective(70vh) rotateX(72deg);
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(rgba(232, 244, 236, .4) 3px, transparent 3px) 0 0 / 90px 90px,
+    linear-gradient(90deg, rgba(232, 244, 236, .4) 3px, transparent 3px) 0 0 / 90px 90px,
+    linear-gradient(#0b4637, #0f6a51 40%);
+}
+
+.paths-roads {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.road { transition: filter .4s, opacity .4s; opacity: .92; }
+#scene-paths:has(.path-obj--tech:hover, .path-obj--tech:focus-visible) .road--tech,
+#scene-paths:has(.path-obj--design:hover, .path-obj--design:focus-visible) .road--design,
+#scene-paths:has(.path-obj--biz:hover, .path-obj--biz:focus-visible) .road--biz { filter: brightness(1.35); opacity: 1; }
+
+/* Objetos al final de cada camino */
+.path-obj {
+  position: absolute;
+  bottom: 34%;
+  width: clamp(7rem, min(24vw, 34vh), 22rem);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+.path-obj--tech { left: 19%; }
+.path-obj--design { left: 50%; }
+.path-obj--biz { left: 81%; }
+
+.obj-body {
+  position: relative;
+  width: 100%;
+  display: flex; justify-content: center; align-items: flex-end;
+  transition: transform .55s var(--ease-out), filter .55s;
+  animation: obj-rise 1.1s var(--ease-out) both;
+}
+.path-obj--design .obj-body { animation-delay: .12s; }
+.path-obj--biz .obj-body { animation-delay: .24s; }
+@keyframes obj-rise { from { opacity: 0; transform: translateY(18%) scale(.9); } }
+
+.obj-body::after { /* sombra de contacto */
+  content: '';
+  position: absolute;
+  left: 15%; right: 15%; bottom: -6%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(rgba(0, 0, 0, .55), transparent 70%);
+  z-index: -1;
+  transition: transform .55s var(--ease-out), opacity .55s;
+}
+.path-obj:hover .obj-body, .path-obj:focus-visible .obj-body { transform: translateY(-7%) rotate(-1.5deg) scale(1.05); filter: brightness(1.08); }
+.path-obj:hover .obj-body::after, .path-obj:focus-visible .obj-body::after { transform: scale(.75); opacity: .6; }
+
+.path-obj--tech .retro-pc { font-size: clamp(.65rem, min(2.1vw, 3vh), 1.95rem); }
+.path-obj--tech:hover .pc-screen { box-shadow: inset 0 0 1.2em rgba(0, 0, 0, .7), 0 0 2em rgba(80, 255, 160, .55); }
+.path-obj--design .obj-body { width: 118%; }
+.path-obj--biz .obj-body img { width: 118%; max-width: none; filter: drop-shadow(0 1.2rem 1rem rgba(0, 0, 0, .45)); }
+
+/* Elegido: el objeto avanza hacia la cámara */
+.path-obj.is-chosen .obj-body { transform: translateY(-10%) scale(1.7); opacity: 0; transition: transform .7s var(--ease-io), opacity .6s .15s; }
+
+/* Nombres pintados sobre cada camino */
+.path-label {
+  position: absolute;
+  bottom: 5%;
+  transform: translateX(-50%) perspective(380px) rotateX(36deg);
+  margin: 0;
+  text-align: center;
+  line-height: .95;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 2;
+  font-size: clamp(1.1rem, 3.3vw, 2.9rem);
+  transition: transform .4s var(--ease-out);
+}
+.path-label:hover { transform: translateX(-50%) perspective(380px) rotateX(30deg) scale(1.05); }
+.path-label--tech { left: 12.5%; font-family: var(--f-pixel); color: #7dffb0; text-shadow: 0 0 10px rgba(70, 255, 150, .7); letter-spacing: .05em; font-size: clamp(1.3rem, 3.8vw, 3.3rem); }
+.path-label--design { left: 50%; font-family: var(--f-hand); font-weight: 700; color: #a32b22; font-size: clamp(1.5rem, 4.2vw, 3.6rem); text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+.path-label--biz {
+  left: 87.5%;
+  font-family: var(--f-display);
+  color: #fff;
+  background: #1f3d75;
+  padding: .15em .5em .2em;
+  border-radius: .2em;
+  box-shadow: 0 .25em 0 rgba(0, 0, 0, .25);
+  font-size: clamp(.95rem, 2.6vw, 2.3rem);
+}
+
+.scene-hint--paths { bottom: auto; top: max(4.2rem, 9vh); }
+
+/* Llegada desde la puerta: destello cálido */
+#scene-paths.is-entering { animation: from-door 1.1s var(--ease-out) both; }
+@keyframes from-door {
+  from { opacity: 0; filter: brightness(2.2) blur(6px); transform: scale(1.12); }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .path-obj { bottom: 36%; width: 30vw; }
+  .path-obj--tech .retro-pc { font-size: 2.6vw; }
+  .path-label { white-space: normal; font-size: 5.4vw; width: 30vw; }
+  .path-label--tech { font-size: 6vw; }
+  .path-label--design { font-size: 7vw; }
+  .path-label--biz { font-size: 4.2vw; width: auto; }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Portafolio — Cristina Natalia Schwindt</title>
+  <meta name="description" content="Portfolio de Cristina Natalia Schwindt: Tecnología e IA, Diseño y Arte, Negocio y E-commerce.">
+  <meta name="theme-color" content="#0f6b52">
+  <link rel="preload" as="image" href="assets/cover/cover-bg.webp">
+
+  <!-- Tipografías (con alternativas locales si no cargan) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/special-elite@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-serif-display@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/index.css">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/cover.css">
+  <link rel="stylesheet" href="css/paths.css">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/tech.css">
+  <link rel="stylesheet" href="css/monitor.css">
+  <link rel="stylesheet" href="css/design.css">
+  <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body data-scene="cover">
+  <div id="app">
+
+    <!-- ESCENA 1 · LA PUERTA -->
+    <section id="scene-cover" class="scene" data-scene="cover" aria-label="Portada: Mi Portafolio, Cristina Natalia Schwindt">
+      <div class="cover-viewport">
+        <div class="cover-stage">
+          <div class="cover-zoom" id="cover-zoom"><!-- capas generadas en js/cover.js --></div>
+        </div>
+      </div>
+      <button class="cover-hit" id="cover-hit" aria-label="Abrir la puerta y entrar al portfolio"></button>
+      <p class="cover-hint" aria-hidden="true">
+        <span class="hint-mouse">Hacé clic para abrir la puerta</span>
+        <span class="hint-touch">Tocá para abrir la puerta</span>
+      </p>
+    </section>
+
+    <!-- ESCENA 2 · LOS TRES CAMINOS -->
+    <section id="scene-paths" class="scene" data-scene="paths" aria-label="Elegí un camino">
+      <div class="paths-sky"></div>
+      <div class="paths-floor" aria-hidden="true"></div>
+      <svg class="paths-roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="road-tech" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#1c2b25"/><circle cx="2" cy="2" r=".35" fill="#4dff9a" opacity=".55"/>
+          </pattern>
+          <pattern id="road-biz" width="6" height="100" patternUnits="userSpaceOnUse">
+            <rect width="3" height="100" fill="#2f5597"/><rect x="3" width="3" height="100" fill="#f6f8fc"/>
+          </pattern>
+        </defs>
+        <polygon class="road road--tech" points="14,66 24,66 31,100 -6,100" fill="url(#road-tech)"/>
+        <polygon class="road road--design" points="45,66 55,66 68,100 32,100" fill="#d8b98a"/>
+        <polygon class="road road--biz" points="76,66 86,66 106,100 69,100" fill="url(#road-biz)"/>
+      </svg>
+      <div class="paths-objects" id="paths-objects"><!-- objetos en js/paths.js --></div>
+      <p class="scene-hint scene-hint--paths">Elegí un camino</p>
+    </section>
+
+    <!-- MUNDOS -->
+    <section id="world-tech" class="scene world" data-scene="tech" aria-label="Tecnología e IA"></section>
+    <section id="world-design" class="scene world" data-scene="design" aria-label="Diseño y Arte"></section>
+    <section id="world-business" class="scene world" data-scene="business" aria-label="Negocio y E-commerce"></section>
+  </div>
+
+  <!-- Navegación persistente: pestañas de papel -->
+  <nav class="world-tabs" aria-label="Mundos del portfolio">
+    <button class="tab tab--door" data-go="cover" aria-label="Volver a la puerta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V9a7 7 0 0 1 14 0v13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22V10a4 4 0 0 1 8 0v12" fill="currentColor" opacity=".35"/><circle cx="14" cy="15" r="1.2" fill="currentColor"/></svg>
+    </button>
+    <button class="tab tab--tech" data-go="tech">Tecnología</button>
+    <button class="tab tab--design" data-go="design">Diseño</button>
+    <button class="tab tab--biz" data-go="business">Negocio</button>
+  </nav>
+
+  <!-- Ventana de detalle compartida (Diseño y Negocio) -->
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-panel">
+      <button class="detail-close" type="button" aria-label="Cerrar detalle">×</button>
+      <div class="detail-body"></div>
+    </div>
+  </dialog>
+
+  <p class="sr-only" aria-live="polite" id="live"></p>
+
+  <script src="portfolioData.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/cover.js"></script>
+  <script src="js/paths.js"></script>
+  <script src="js/tech.js"></script>
+  <script src="js/monitor.js"></script>
+  <script src="js/design.js"></script>
+  <script src="js/business.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
